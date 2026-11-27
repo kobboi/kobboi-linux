@@ -1,0 +1,57 @@
+--- mysql-connector-c++-26.7.0-src-orig/cdk/foundation/connection_openssl.cc	2026-11-25 10:02:08.984394864 +0100
++++ mysql-connector-c++-26.7.0-src-dwok/cdk/foundation/connection_openssl.cc	2026-11-25 10:16:23.295430013 +0100
+@@ -721,17 +721,21 @@ public:
+ }
+ };
+
+-const unsigned char * get_cn(ASN1_STRING *cn_asn1)
++const unsigned char * get_cn(const ASN1_STRING *cn_asn1)
+ {
+ 	const unsigned char *cn = NULL;
+ #if OPENSSL_VERSION_NUMBER > 0x10100000L
+ 	cn = ASN1_STRING_get0_data(cn_asn1);
+ #else
+-	cn = (const unsigned char*)(ASN1_STRING_data(cn_asn1));
++	cn = ASN1_STRING_data(const_cast<ASN1_STRING*>(cn_asn1));
+ #endif
+
+ 	// There should not be any NULL embedded in the CN
+-	if ((size_t)ASN1_STRING_length(cn_asn1) != strlen(reinterpret_cast<const char*>(cn)))
++	#if OPENSSL_VERSION_NUMBER >= 0x40100000L
++	if (ASN1_STRING_get_length(cn_asn1) != strlen(reinterpret_cast<const char*>(cn)))
++	#else
++	if ((size_t)ASN1_STRING_length(cn_asn1) != strlen(reinterpret_cast<const char*>(cn)))
++	#endif
+ 		return NULL;
+
+ 	return cn;
+@@ -741,11 +745,8 @@ bool matches_common_name(const std::stri
+ {
+ 	const unsigned char *cn = NULL;
+ 	int cn_loc = -1;
+-	ASN1_STRING *cn_asn1 = NULL;
+-	X509_NAME_ENTRY *cn_entry = NULL;
+-	X509_NAME *subject = NULL;
+
+-	subject = X509_get_subject_name((X509 *)server_cert);
++	auto subject = X509_get_subject_name((X509 *)server_cert);
+ 	// Find the CN location in the subject
+ 	cn_loc = X509_NAME_get_index_by_NID(subject, NID_commonName, -1);
+
+@@ -755,14 +756,14 @@ bool matches_common_name(const std::stri
+ 	}
+
+ 	// Get the CN entry for given location
+-	cn_entry = X509_NAME_get_entry(subject, cn_loc);
++	auto cn_entry = X509_NAME_get_entry(subject, cn_loc);
+ 	if (cn_entry == NULL)
+ 	{
+ 		throw_openssl_error_msg("Failed to get CN entry using CN location");
+ 	}
+
+ 	// Get CN from common name entry
+-	cn_asn1 = X509_NAME_ENTRY_get_data(cn_entry);
++	auto cn_asn1 = X509_NAME_ENTRY_get_data(cn_entry);
+ 	if (cn_asn1 == NULL)
+ 	{
+ 		throw_openssl_error_msg("Failed to get CN from CN entry");

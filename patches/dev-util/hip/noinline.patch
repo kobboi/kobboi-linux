@@ -1,0 +1,12 @@
+diff --git a/clr/hipamd/include/hip/amd_detail/host_defines.h b/clr/hipamd/include/hip/amd_detail/host_defines.h
+index 73f8217..9c9ee17 100644
+--- a/hipamd/include/hip/amd_detail/host_defines.h
++++ b/hipamd/include/hip/amd_detail/host_defines.h
+@@ -257,7 +257,6 @@ typedef __hip_internal::int64_t __hip_int64_t;
+ #  endif
+ #endif
+ 
+-#define __noinline__
+ #define __forceinline__ inline
+ 
+ #define __shared__

@@ -1,0 +1,11 @@
+--- VTK-9.6.2.orig/ThirdParty/ioss/vtkioss/exodus/Ioex_Internals.C	2026-05-18 21:46:56.000000000 +0200
++++ VTK-9.6.2/ThirdParty/ioss/vtkioss/exodus/Ioex_Internals.C	2026-11-06 07:57:14.214581021 +0100
+@@ -7,7 +7,7 @@
+ #include "exodus/Ioex_Internals.h" // for Internals, ElemBlock, etc
+ #include "exodus/Ioex_Utils.h"
+ #include "vtk_fmt.h"
+-#include VTK_FMT(fmt/core.h)
++#include VTK_FMT(fmt/format.h)
+ 
+ #include "Ioss_ElementTopology.h"
+ #include "Ioss_GroupingEntity.h"
