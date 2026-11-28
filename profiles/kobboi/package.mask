@@ -35,7 +35,7 @@
 >=sys-cluster/rocm-k8s-device-plugin-10
 
 dev-qt/*:6/6.12.1
-dev-python/pyside
-dev-python/pyqt6
-dev-python/pyqt6-webengine
+>=dev-python/pyside-6.12
+>=dev-python/pyqt6-6.12
+>=dev-python/pyqt6-webengine-6.12
 >=dev-qt/qtwebengine-6.12
