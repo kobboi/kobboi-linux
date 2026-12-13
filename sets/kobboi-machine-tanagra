@@ -517,4 +517,4 @@ sys-apps/s6
 www-apps/forgejo
 www-apps/jellyfin-bin
 www-apps/nextcloud
-x11-terms/ptyxis
+gui-terms/ptyxis
